@@ -4,16 +4,16 @@ Automated UI checks for https://www.saucedemo.com/ using .NET 8, NUnit 4, Seleni
 
 [![CI](https://github.com/kasaaki9/asmcuoimon/actions/workflows/tests.yml/badge.svg)](https://github.com/kasaaki9/asmcuoimon/actions/workflows/tests.yml)
 
-Repository: [kasaaki9/asmcuoimon](https://github.com/kasaaki9/asmcuoimon). The badge will show a result after the workflow runs on GitHub.
+Public repository: [kasaaki9/asmcuoimon](https://github.com/kasaaki9/asmcuoimon). The latest successful runs are [PR #1 checks](https://github.com/kasaaki9/asmcuoimon/actions/runs/49474559964) and [main CI](https://github.com/kasaaki9/asmcuoimon/actions/runs/49474757819).
 
 ## Team
 
-Replace these placeholders with the actual four group members before submission; names were not provided in the starter material.
+Two GitHub contributors are confirmed. Add the other group members and assign the actual work before submission.
 
-- Member 1 — POM and locators: **TBD**
-- Member 2 — Smoke flow and explicit waits: **TBD**
-- Member 3 — Data-driven tests, parallel execution, and reports: **TBD**
-- Member 4 — AI audit, CI, and documentation: **TBD**
+- HieuXD ([@Hieulazy](https://github.com/Hieulazy)) — POM and test implementation
+- hocodedoc ([@kasaaki9](https://github.com/kasaaki9)) — repository owner and review
+- Group member 3 — **TBD**
+- Group member 4 — **TBD**
 
 ## Run locally
 
@@ -37,9 +37,13 @@ Settings are in `appsettings.json`. `HEADLESS=true` overrides the configured hea
 
 ## Screenshots
 
-The smoke test saves a screenshot of the completed order to `screenshots/` after a passing run. Failure screenshots are also captured automatically. The image below is a debug capture showing the two items in Cart; it is not evidence of a passing checkout run.
+The smoke test saves a screenshot of the completed order to `screenshots/` after a passing run. Failure screenshots are also captured automatically. This checkout-complete image came from the successful GitHub Actions run linked above.
 
-![SauceDemo cart containing the two selected products](screenshots/Smoke_LoginSortAddTwoCheckoutAndVerifyFooter_20261215_122955994.png)
+![SauceDemo checkout completion confirmation](screenshots/smoke_checkout_success_github_actions.png)
+
+## Git and pull requests
+
+Use a separate branch per contributor and Conventional Commit messages, for example `feat: add checkout flow`, `fix: wait for cart page`, `test: cover footer links`, `ci: upload trx artifacts`, and `docs: update README`. Open pull requests into `main`, wait for the required Actions check to pass, and merge only after review. [PR #1](https://github.com/kasaaki9/asmcuoimon/pull/1) is merged.
 
 ## Project layout
 
@@ -51,4 +55,4 @@ The smoke test saves a screenshot of the completed order to `screenshots/` after
 - `.github/workflows/tests.yml` — headless CI workflow
 - `AI_Audit_Report.md` — prompt, test-case review, and draft defect review
 
-Repository: https://github.com/kasaaki9/asmcuoimon. Add the real team member names and links to merged Pull Requests after the group creates and merges them. The CI status must be verified from the repository's Actions page.
+The workflow uploads TRX reports and screenshots as the `test-results-and-screenshots` artifact. Confirm three consecutive green test runs and add the remaining member names before final submission.
