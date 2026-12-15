@@ -37,32 +37,27 @@ public sealed class InventoryPage : BasePage
 
     public void AddFirstProductsToCart(int count)
     {
-        var names = WaitAllVisible(_inventoryItems).Take(count)
-            .Select(item => item.FindElement(_productName).Text)
-            .ToArray();
-
-        foreach (var name in names)
+        var initialCount = CurrentCartCount(Driver);
+        for (var added = 1; added <= count; added++)
         {
-            var targetCount = CurrentCartCount(Driver) + 1;
+            var targetCount = initialCount + added;
             var clicked = false;
             Wait.Until(d =>
             {
                 if (CurrentCartCount(d) >= targetCount) return true;
                 if (clicked) return false;
 
-                var item = d.FindElements(_inventoryItems)
-                    .FirstOrDefault(candidate => candidate.FindElement(_productName).Text == name);
-                if (item is null) return false;
-
-                var button = item.FindElement(_addButton);
-                if (!button.Displayed || !button.Enabled) return false;
+                // Re-query after each React update; adding an item replaces its button and can stale the card.
+                var button = d.FindElements(_addButton)
+                    .FirstOrDefault(candidate => candidate.Displayed && candidate.Enabled);
+                if (button is null) return false;
                 button.Click();
                 clicked = true;
                 return false;
             });
         }
 
-        Wait.Until(d => d.FindElement(_cartBadge).Text == names.Length.ToString());
+        Wait.Until(d => CurrentCartCount(d) == initialCount + count);
     }
 
     private int CurrentCartCount(IWebDriver driver)
