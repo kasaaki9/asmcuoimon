@@ -8,11 +8,8 @@ using SauceDemo.Exam.De12.Config;
 namespace SauceDemo.Exam.De12.Tests;
 
 /// <summary>
-/// Lớp cơ sở cho mọi Test Fixture (Y5 & Y6).
-/// Nhiệm vụ nhóm:
-/// - Khởi tạo ChromeDriver theo cấu hình từ appsettings.json (Headless, WindowSize).
-/// - Ghi log bắt đầu/kết thúc từng test bằng TestContext.Progress.WriteLine.
-/// - Tự động chụp ảnh màn hình vào thư mục screenshots/ khi test FAIL.
+/// Câu 3 — Khởi tạo Chrome theo TestSettings và viewport của từng ca dữ liệu.
+/// Câu 4 — Ghi log, hỗ trợ chạy song song và chụp ảnh khi test thất bại.
 /// </summary>
 public abstract class BaseTest
 {

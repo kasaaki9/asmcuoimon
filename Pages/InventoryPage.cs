@@ -3,6 +3,10 @@ using OpenQA.Selenium.Support.UI;
 
 namespace SauceDemo.Exam.De12.Pages;
 
+/// <summary>
+/// Câu 1 — Page Object danh sách sản phẩm, sort, giỏ hàng và footer.
+/// Câu 2 — Hỗ trợ sort và thêm sản phẩm cho luồng smoke; mọi locator nằm trong Page.
+/// </summary>
 public sealed class InventoryPage : BasePage
 {
     private readonly By _title = By.CssSelector("[data-test='title']");

@@ -2,6 +2,7 @@
 
 namespace SauceDemo.Exam.De12.Pages;
 
+/// <summary>Câu 1 — Page Object đăng nhập; locator được giữ private trong lớp.</summary>
 public sealed class LoginPage : BasePage
 {
     private readonly By _usernameInput = By.CssSelector("[data-test='username']");
