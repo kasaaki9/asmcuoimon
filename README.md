@@ -4,7 +4,7 @@ Automated UI checks for https://www.saucedemo.com/ using .NET 8, NUnit 4, Seleni
 
 [![CI](https://github.com/kasaaki9/asmcuoimon/actions/workflows/tests.yml/badge.svg)](https://github.com/kasaaki9/asmcuoimon/actions/workflows/tests.yml)
 
-Public repository: [kasaaki9/asmcuoimon](https://github.com/kasaaki9/asmcuoimon). The latest successful runs are [PR #1 checks](https://github.com/kasaaki9/asmcuoimon/actions/runs/49474559964) and [main CI](https://github.com/kasaaki9/asmcuoimon/actions/runs/49474757819).
+Public repository: [kasaaki9/asmcuoimon](https://github.com/kasaaki9/asmcuoimon). Green run evidence: [PR #2 checks, 7/7 passed](https://github.com/kasaaki9/asmcuoimon/actions/runs/49477066070), [post-merge main run](https://github.com/kasaaki9/asmcuoimon/actions/runs/49477350956), and its successful rerun (attempt 2).
 
 ## Team
 
@@ -37,13 +37,15 @@ Settings are in `appsettings.json`. `HEADLESS=true` overrides the configured hea
 
 ## Screenshots
 
-The smoke test saves a screenshot of the completed order to `screenshots/` after a passing run. Failure screenshots are also captured automatically. This checkout-complete image came from the successful GitHub Actions run linked above.
+The smoke test saves a screenshot of the completed order to `screenshots/` after a passing run. Failure screenshots are also captured automatically. These checkout-complete images came from successful GitHub Actions runs.
 
-![SauceDemo checkout completion confirmation](screenshots/smoke_checkout_success_github_actions.png)
+- [PR #2 run](screenshots/smoke_checkout_success_pr2.png)
+- [Post-merge main run](screenshots/smoke_checkout_success_main.png)
+- [Earlier successful CI run](screenshots/smoke_checkout_success_github_actions.png)
 
 ## Git and pull requests
 
-Use a separate branch per contributor and Conventional Commit messages, for example `feat: add checkout flow`, `fix: wait for cart page`, `test: cover footer links`, `ci: upload trx artifacts`, and `docs: update README`. Open pull requests into `main`, wait for the required Actions check to pass, and merge only after review. [PR #1](https://github.com/kasaaki9/asmcuoimon/pull/1) is merged.
+Use a separate branch per contributor and Conventional Commit messages, for example `feat: add checkout flow`, `fix: wait for cart page`, `test: cover footer links`, `ci: upload trx artifacts`, and `docs: update README`. Open pull requests into `main`, wait for the required Actions check to pass, and merge only after review. [PR #1](https://github.com/kasaaki9/asmcuoimon/pull/1) and [PR #2](https://github.com/kasaaki9/asmcuoimon/pull/2) are merged.
 
 ## Project layout
 
@@ -55,4 +57,4 @@ Use a separate branch per contributor and Conventional Commit messages, for exam
 - `.github/workflows/tests.yml` — headless CI workflow
 - `AI_Audit_Report.md` — prompt, test-case review, and draft defect review
 
-The workflow uploads TRX reports and screenshots as the `test-results-and-screenshots` artifact. Confirm three consecutive green test runs and add the remaining member names before final submission.
+The workflow uploads TRX reports and screenshots as the `test-results-and-screenshots` artifact. The latest verified TRX run contains 7 passed and 0 failed. Two group member names are still needed to replace the TBD entries above.
