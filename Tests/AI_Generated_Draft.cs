@@ -3,7 +3,7 @@ using SauceDemo.Exam.De12.Pages;
 
 namespace SauceDemo.Exam.De12.Tests;
 
-// Reviewed and corrected draft. Assertions and navigation are exposed by Page Objects.
+// Câu 5 — Draft AI đã được thẩm định và sửa; thao tác trang đi qua Page Object.
 public class AI_Generated_SmokeViewportDraft
 {
     public void VerifyTwitterLink(IWebDriver driver, string baseUrl, string username, string password,

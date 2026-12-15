@@ -2,6 +2,7 @@
 
 namespace SauceDemo.Exam.De12.Pages;
 
+/// <summary>Câu 1 — Page Object giỏ hàng, xác nhận sản phẩm và bắt đầu checkout.</summary>
 public sealed class CartPage : BasePage
 {
     private readonly By _cartItems = By.CssSelector("button[data-test^='remove']");

@@ -4,9 +4,8 @@ using OpenQA.Selenium.Support.UI;
 namespace SauceDemo.Exam.De12.Pages;
 
 /// <summary>
-/// Lớp cơ sở cho Page Object Model (Y4).
-/// Nhiệm vụ nhóm: hoàn thiện các hàm chờ tường minh (WebDriverWait) dùng chung
-/// để các Page Object dùng chung explicit wait.
+/// Câu 1 — Lớp nền POM: gom các thao tác tìm phần tử và chờ tường minh để Page
+/// khác không phải lặp logic chờ.
 /// </summary>
 public abstract class BasePage
 {

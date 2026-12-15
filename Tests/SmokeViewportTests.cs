@@ -4,6 +4,10 @@ using SauceDemo.Exam.De12.Pages;
 
 namespace SauceDemo.Exam.De12.Tests;
 
+/// <summary>
+/// Câu 2 — Chạy luồng smoke và kiểm tra footer bằng explicit wait/Page Object.
+/// Câu 3 — Nạp 6 ca viewport/sort/social từ JSON qua TestCaseSource.
+/// </summary>
 [TestFixture]
 [Parallelizable(ParallelScope.Fixtures)]
 public sealed class SmokeViewportTests : BaseTest

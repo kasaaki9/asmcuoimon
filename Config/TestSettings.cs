@@ -3,6 +3,7 @@ using NUnit.Framework;
 
 namespace SauceDemo.Exam.De12.Config;
 
+/// <summary>Câu 3 — Đọc BaseUrl, Browser, Headless, TimeoutSeconds và WindowSize từ appsettings.json.</summary>
 public class TestSettings
 {
     public string BaseUrl { get; set; } = "https://www.saucedemo.com/";

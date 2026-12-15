@@ -2,6 +2,7 @@
 
 namespace SauceDemo.Exam.De12.Pages;
 
+/// <summary>Câu 1 — Page Object nhập thông tin và xác nhận checkout.</summary>
 public sealed class CheckoutPage : BasePage
 {
     private readonly By _firstName = By.CssSelector("[data-test='firstName']");
