@@ -1,0 +1,8 @@
+[
+  { "CaseName": "Desktop_1920x1080_Twitter", "Width": 1920, "Height": 1080, "SortOption": "lohi", "Social": "twitter", "ExpectedHref": "https://x.com/saucelabs" },
+  { "CaseName": "Desktop_1920x1080_Facebook", "Width": 1920, "Height": 1080, "SortOption": "az", "Social": "facebook", "ExpectedHref": "https://www.facebook.com/saucelabs" },
+  { "CaseName": "Laptop_1366x768_LinkedIn", "Width": 1366, "Height": 768, "SortOption": "lohi", "Social": "linkedin", "ExpectedHref": "https://www.linkedin.com/company/sauce-labs/" },
+  { "CaseName": "Laptop_1366x768_Twitter", "Width": 1366, "Height": 768, "SortOption": "az", "Social": "twitter", "ExpectedHref": "https://x.com/saucelabs" },
+  { "CaseName": "Tablet_768x1024_Facebook", "Width": 768, "Height": 1024, "SortOption": "lohi", "Social": "facebook", "ExpectedHref": "https://www.facebook.com/saucelabs" },
+  { "CaseName": "Tablet_768x1024_LinkedIn", "Width": 768, "Height": 1024, "SortOption": "az", "Social": "linkedin", "ExpectedHref": "https://www.linkedin.com/company/sauce-labs/" }
+]
