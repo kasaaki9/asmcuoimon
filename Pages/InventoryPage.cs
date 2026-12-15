@@ -11,6 +11,9 @@ public sealed class InventoryPage : BasePage
     private readonly By _productName = By.CssSelector("[data-test='inventory-item-name']");
     private readonly By _productPrice = By.CssSelector("[data-test='inventory-item-price']");
     private readonly By _cartLink = By.CssSelector("[data-test='shopping-cart-link']");
+    private readonly By _cartBadge = By.CssSelector("[data-test='shopping-cart-badge']");
+    private readonly By _addButton = By.CssSelector("button[data-test^='add-to-cart']");
+    private readonly By _removeButton = By.CssSelector("button[data-test^='remove']");
     private readonly By _footerCopy = By.CssSelector(".footer_copy");
     private readonly By _footerLinks = By.CssSelector(".social a");
 
@@ -35,21 +38,34 @@ public sealed class InventoryPage : BasePage
 
     public void AddFirstProductsToCart(int count)
     {
-        var items = WaitAllVisible(_inventoryItems).Take(count).ToArray();
-        foreach (var item in items)
-            ClickWithin(item, By.CssSelector("button[data-test^='add-to-cart']"));
+        var names = WaitAllVisible(_inventoryItems).Take(count)
+            .Select(item => item.FindElement(_productName).Text)
+            .ToArray();
+
+        foreach (var name in names)
+        {
+            Wait.Until(d =>
+            {
+                var item = d.FindElements(_inventoryItems)
+                    .FirstOrDefault(candidate => candidate.FindElement(_productName).Text == name);
+                if (item is null) return false;
+                if (item.FindElements(_removeButton).Count > 0) return true;
+
+                var button = item.FindElement(_addButton);
+                if (!button.Displayed || !button.Enabled) return false;
+                button.Click();
+                return false;
+            });
+        }
+
+        Wait.Until(d => d.FindElement(_cartBadge).Text == names.Length.ToString());
     }
 
-    private void ClickWithin(IWebElement container, By locator) =>
-        Wait.Until(_ =>
-        {
-            var button = container.FindElement(locator);
-            if (!button.Displayed || !button.Enabled) return false;
-            button.Click();
-            return true;
-        });
-
-    public void OpenCart() => Click(_cartLink);
+    public void OpenCart()
+    {
+        Click(_cartLink);
+        Wait.Until(d => d.Url.Contains("cart", StringComparison.OrdinalIgnoreCase));
+    }
 
     public string FooterCopyright => GetText(_footerCopy);
 
